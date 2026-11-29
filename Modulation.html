@@ -1000,6 +1000,12 @@ print(f"🎉 《光的戰役》8 段全數無縫拼接完成：{OUTPUT_FILE}，�
             const remoteMidi = new Midi(arrayBuffer);
             loadMidiIntoPart(remoteMidi, title);
             await togglePlay();
+
+            // 👇 新增：點擊曲目後，自動平滑捲動回上方的 SeeMusic 瀑布流與控制台
+            const workstation = document.getElementById("sec-player-workstation");
+            if (workstation) {
+                workstation.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
         } catch (err) {
             console.error("載入預設檔案失敗:", err);
             alert("無法播放伺服器上的檔案，請確認檔案路徑是否正確。");
@@ -1209,5 +1215,10 @@ print(f"🎉 《光的戰役》8 段全數無縫拼接完成：{OUTPUT_FILE}，�
     }
     drawWaterfall();
 </script>
+<!-- 右下角快速跳回曲目清單懸浮鈕 -->
+<button onclick="document.getElementById('sec-playlist').scrollIntoView({ behavior: 'smooth' })"
+        style="position: fixed; bottom: 20px; right: 20px; z-index: 999; background: #2c3e50; color: #fff; border-radius: 50px; padding: 10px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 13.5px;">
+    🎵 選歌清單
+</button>
 </body>
 </html>
