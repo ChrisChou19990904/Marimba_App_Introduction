@@ -7,6 +7,9 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#A47CCB">
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             font-family: "Microsoft JhengHei", sans-serif;
             line-height: 1.8;
@@ -17,12 +20,34 @@
         h1 {
             color: #b22222;
         }
-        h2{
-            color:darkblue;
+        h2 {
+            color: darkblue;
         }
         ul {
             list-style-type: square;
             margin-left: 20px;
+        }
+        /* 新增：首頁頁內錨點導航目錄框 */
+        .toc-box {
+            background: #eaf2f8;
+            padding: 18px 24px;
+            border-radius: 8px;
+            border: 1px solid #bce8f1;
+            border-left: 5px solid #2980b9;
+            margin: 22px 0;
+        }
+        .toc-box h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #1f618d;
+        }
+        .toc-box ul {
+            list-style-type: disc;
+            margin: 5px 0 0 20px;
+            padding: 0;
+        }
+        .toc-box li {
+            margin-bottom: 6px;
         }
         .screenshot {
             border: 1px solid #ccc;
@@ -30,20 +55,19 @@
             background-color: #f9f9f9;
             margin: 10px 0;
         }
-        video{
+        video {
             max-width: 80%;
-            border:solid 10px red;
+            border: solid 10px red;
         }
-
         .video-list li {
             margin-bottom: 8px;
         }
         #google_translate_element {
-            top: 10px;  /* 距離頁面頂端 10px */
-            left: 10px; /* 距離頁面左側 10px */
-            z-index: 9999; /* 保證它不會被其他元素遮蓋 */
+            top: 10px;
+            left: 10px;
+            z-index: 9999;
         }
-        #perfect_piano{
+        #perfect_piano {
             border: 1px solid #ccc;
             padding: 8px;
             background-color: #f9f9f9;
@@ -55,7 +79,7 @@
         nav {
             text-align: left;
         }
-        a{
+        a {
             color: #2980b9;
             text-decoration: none;
         }
@@ -70,42 +94,49 @@
             flex-direction: column;
             width: 100%;
         }
-        /* 當菜單被打開時，menu 顯示 */
         #menu.active {
             display: flex;
         }
-
         .hamburger {
-            display: block;  /* 確保顯示 */
+            display: block;
             cursor: pointer;
             font-size: 30px;
             color: black;
             position: absolute;
-            right: 20px;  /* 正確放置 */
+            right: 20px;
             top: 15px;
         }
-
         .hamburger.active::before {
-            content: '\00d7';  /* 叉叉符號 */
+            content: '\00d7';
         }
-
         .hamburger::before {
-            content: '\2630';  /* 三條橫線符號 */
+            content: '\2630';
             font-size: 30px;
             color: black;
             display: block;
             text-align: center;
         }
-        #comments > div {
-            margin-bottom: 20px;
-            padding: 10px;
-            border: 1px solid #ccc;
+        .hero-cta-btn {
+            display: inline-block;
+            background: #2980b9;
+            color: #ffffff !important;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none !important;
+            box-shadow: 0 4px 10px rgba(41, 128, 185, 0.25);
+            transition: opacity 0.2s;
         }
-        .media-wrapper img,
-        .media-wrapper video {
-            max-width: 200px;
-            max-height: 150px;
-            border-radius: 4px;
+        .hero-cta-btn:hover {
+            opacity: 0.9;
+        }
+        .tech-callout {
+            background: #f0f7fa;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border-left: 5px solid #2980b9;
+            margin: 18px 0;
+            line-height: 1.8;
         }
         #social-share a {
             text-decoration: none;
@@ -132,44 +163,29 @@
                 flex-direction: column;
                 width: 100%;
             }
-            img{
+            img {
                 max-width: 100%;
                 height: auto;
             }
-
-            /* 顯示漢堡選單按鈕 */
             .hamburger {
-                display: block;  /* 在手機端顯示 */
+                display: block;
             }
-
-            /* 顯示菜單項目（當漢堡選單被點擊時） */
             #menu.active {
                 display: flex;
             }
             footer {
                 padding: 10px;
-                text-align: center; /* 讓文字居中對齊 */
+                text-align: center;
             }
-
             footer img {
-                max-width: 100%; /* 確保圖片不會超過容器寬度 */
-                height: auto;    /* 保持圖片比例 */
+                max-width: 100%;
+                height: auto;
             }
-            a{
-                color: #2980b9;
-                text-decoration: none;
-            }
-            a:hover {
-                text-decoration: underline;
-            }
-            a:visited {
-                color: #2980b9;
-            }
-            video{
+            video {
                 max-width: 80%;
-                border:solid 10px red;
+                border: solid 10px red;
             }
-            iframe{
+            iframe {
                 max-width: 90%;
             }
         }
@@ -178,12 +194,11 @@
 <body>
 <div id="google-translate-box">
     <div id="google_translate_element"></div>
-    <!-- Google Translate 的自動翻譯功能 -->
     <script type="text/javascript">
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
-                pageLanguage: 'zh-TW',  // 頁面原語言
-                includedLanguages: 'en,es,fr,de,it,zh-CN,ja,ko,th,vi,my,id,ms,ar,he,ru,tg,uk,hi,tr,pt,nl,is,fi,sv,no,ro,kk,bo,mn,la,fil,tl,el',  // 支援的翻譯語言（可擴展）
+                pageLanguage: 'zh-TW',
+                includedLanguages: 'en,es,fr,de,it,zh-CN,ja,ko,th,vi,my,id,ms,ar,he,ru,tg,uk,hi,tr,pt,nl,is,fi,sv,no,ro,kk,bo,mn,la,fil,tl,el',
                 layout: google.translate.TranslateElement.InlineLayout.SIMPLE
             }, 'google_translate_element');
         }
@@ -191,29 +206,31 @@
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
     <p>點擊上方的語言選單以切換語言</p>
 </div>
+
 <header>
     <nav>
         <div class="hamburger" id="hamburger"></div>
-                <ol id="menu">
-                    <li><a href="essence_of_recordings.html" target="_blank">Marimba Real演奏精華</a></li>
-                    <li><a href="essence_of_songs_played_on_perfect_piano.html" target="_blank">Perfect Piano演奏精華</a></li>
-                    <li><a href="flaw_of_perfect_piano.html" target="_blank">🎬 數位樂器影音連貫性探討：視訊編碼殘差、<br>儲存空間管理與 FFmpeg.wasm 實機分析</a></li>
-                    <li><a href="songs_played_on_the_piano.html" target="_blank">實體鋼琴演奏精華</a></li>
-                    <li><a href="music_category.html" target="_blank"> 🎶 演奏曲目分類（融合Marimba Real、Perfect Piano，以及實體鋼琴<br>彈奏的曲目）</a></li>
-                    <li><a href="quantity_of_my_songs.html" target="_blank">我的曲目記憶表（64 首）</a></li>
-                    <li><a href="process_of_developing_the_app.html" target="_blank">Marimba Real開發技術介紹</a></li>
-                    <li><a href="process_of_developing_perfect_piano.html" target="_blank">Perfect Piano開發技術介紹</a></li>
-                    <li><a href="why_some_apps_are_not_influenced_by_silent_mode.html" target="_blank">為何有些應用程式的聲音會受靜音影響？</a></li>
-                    <li><a href="html_vs_vue.html" target="_blank">HTML 與 Vue 的結構差異說明<br>（含三種架構示意圖）</a></li>
-                    <li><a href="vue_vs_multiple_html.html" target="_blank">Vue 與多頁 HTML 架構的差異與對應</a></li>
-                    <li><a href="being_honest_does_not_conflict_with_being_vain.html" target="_blank">關於真實、自我呈現與<br>數位樂器演奏的說明</a></li>
-                    <li><a href="InShot.html" target="_blank">移動端影音編輯架構解析：<br>以 InShot 變速變調演算法（Time-Stretching / WSOLA）<br>與 19 組演奏實證為例</a></li>
-                    <li><a href="About_MIDI.html" target="_blank">🎹 MIDI 數據結構與跨平台應用：從樂譜轉譯、彈珠物理動畫到聲光瀑布流實踐</a></li>
-                    <li><a href="video_situation_in_html_and_vue.html" target="_blank">為什麼原生 HTML + JavaScript 影片會<br>繼續播放，但 Vue 3 不會？</a></li>
-                    <li><a href="Modulation.html" target="_blank">🎹 數位音訊與 MIDI 數據處理：多波形合成、即時轉調與聲光瀑布流實證</a></li>
-                </ol>
+        <ol id="menu">
+            <li><a href="essence_of_recordings.html" target="_blank">Marimba Real演奏精華</a></li>
+            <li><a href="essence_of_songs_played_on_perfect_piano.html" target="_blank">Perfect Piano演奏精華</a></li>
+            <li><a href="flaw_of_perfect_piano.html" target="_blank">🎬 數位樂器影音連貫性探討：視訊編碼殘差、<br>儲存空間管理與 FFmpeg.wasm 實機分析</a></li>
+            <li><a href="songs_played_on_the_piano.html" target="_blank">實體鋼琴演奏精華</a></li>
+            <li><a href="music_category.html" target="_blank"> 🎶 演奏曲目分類（融合Marimba Real、Perfect Piano，以及實體鋼琴<br>彈奏的曲目）</a></li>
+            <li><a href="quantity_of_my_songs.html" target="_blank">我的曲目記憶表（64 首）</a></li>
+            <li><a href="process_of_developing_the_app.html" target="_blank">Marimba Real開發技術介紹</a></li>
+            <li><a href="process_of_developing_perfect_piano.html" target="_blank">Perfect Piano開發技術介紹</a></li>
+            <li><a href="why_some_apps_are_not_influenced_by_silent_mode.html" target="_blank">為何有些應用程式的聲音會受靜音影響？</a></li>
+            <li><a href="html_vs_vue.html" target="_blank">HTML 與 Vue 的結構差異說明<br>（含三種架構示意圖）</a></li>
+            <li><a href="vue_vs_multiple_html.html" target="_blank">Vue 與多頁 HTML 架構的差異與對應</a></li>
+            <li><a href="being_honest_does_not_conflict_with_being_vain.html" target="_blank">關於真實、自我呈現與<br>數位樂器演奏的說明</a></li>
+            <li><a href="InShot.html" target="_blank">移動端影音編輯架構解析：<br>以 InShot 變速變調演算法（Time-Stretching / WSOLA）<br>與 19 組演奏實證為例</a></li>
+            <li><a href="About_MIDI.html" target="_blank">🎹 MIDI 數據結構與跨平台應用：從樂譜轉譯、彈珠物理動畫到聲光瀑布流實踐</a></li>
+            <li><a href="video_situation_in_html_and_vue.html" target="_blank">為什麼原生 HTML + JavaScript 影片會<br>繼續播放，但 Vue 3 不會？</a></li>
+            <li><a href="Modulation.html" target="_blank">🎹 數位音訊與 MIDI 數據處理：多波形合成、即時轉調與聲光瀑布流實證</a></li>
+        </ol>
     </nav>
 </header>
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const hamburger = document.getElementById('hamburger');
@@ -225,16 +242,38 @@
         });
     });
 </script>
+
 <h1>我的音樂表演</h1>
 <p>
-    演奏音樂是我平日的樂趣之一，且除了實體鋼琴以外，我也會透過marimba real、perfect piano這兩款數位平台演奏。
+    演奏音樂是我平日的樂趣之一，且除了實體鋼琴以外，我也會透過 Marimba Real、Perfect Piano 這兩款數位平台演奏。
+</p>
+<p>
+    因此我開發這個專案的目的是向各位展示我在演奏音樂方面的水平，同時也順便介紹 Marimba Real 與 Perfect Piano 這兩款 App 背後的計算機原理。
+</p>
+<p>
+    此頁面為首頁，重點是簡單介紹 Marimba Real 與 Perfect Piano 這兩款數位樂器的使用方式與使用後的心得感想。想進入其他文章連結，請點右上方的三條線，或直接點擊下方按鈕體驗互動工作站：
 </p>
 
-<p>因此我開發這個專案的目的是向各位展示我在演奏音樂方面的水平，同時也順便介紹Marimba Real與Perfect Piano這兩款App背後的計算機原理。
+<p style="margin: 18px 0;">
+    <a href="Modulation.html" target="_blank" class="hero-cta-btn">
+        🎹 立即體驗：網頁版 88 鍵聲光瀑布流與 55 首手彈 MIDI 播放器 →
+    </a>
 </p>
-<p>此頁面為首頁，重點是簡單介紹Marimba Real與Perfect Piano這兩款數位樂器的使用方式與使用後的心得感想。</p>
-<p>想進入其他主題的連結，請點右上方的三條線。</p>
-<h2>🎵 樂器 App 推薦｜Marimba Real與Perfect Piano</h2>
+
+<!-- 新增：首頁頁內錨點快速導航目錄 -->
+<div class="toc-box">
+    <h3>📑 本頁目錄與快速導航</h3>
+    <ul>
+        <li><a href="#sec-marimba">1. 樂器 App 推薦｜Marimba Real 介紹與實機演示</a></li>
+        <li><a href="#sec-marimba-review">2. Marimba Real 使用心得與優缺點簡評</a></li>
+        <li><a href="#sec-perfect-piano">3. Perfect Piano 功能特色與三種彈奏模式</a></li>
+        <li><a href="#sec-midi-comparison">4. 關鍵數據差異：為什麼只有 Perfect Piano 能錄製 MIDI 檔？</a></li>
+        <li><a href="#sec-cs-report">5. 計算機概論期末報告參考（PDF 線上預覽與下載）</a></li>
+        <li><a href="#sec-summary">6. 總結與選用建議</a></li>
+    </ul>
+</div>
+
+<h2 id="sec-marimba">🎵 樂器 App 推薦｜Marimba Real 與 Perfect Piano</h2>
 
 <p>我要先和各位音樂同好介紹一款我覺得很有趣的樂器 App —— <strong>Marimba Real</strong>（如下圖紅框所示）：</p>
 
@@ -257,25 +296,37 @@
     <p><em><video controls><source src="marimba_app.mp4"></video></em></p>
 </div>
 
-<h3>🎹 使用心得分享：</h3>
+<h3 id="sec-marimba-review">🎹 使用心得分享：</h3>
 <p>我自己本身是學鋼琴的（想看我彈鋼琴的朋友可以在<a href="https://www.xiaohongshu.com/user/profile/64ef3ade000000000500110a" target="_blank">小紅書</a>上關注我），但由於這些打擊樂器的琴鍵排列和鋼琴一樣，所以蠻容易上手。</p>
 
 <p><strong>👉 優缺點簡評：</strong></p>
 <ul>
     <li><strong>優點：</strong> 琴鍵面積大、不容易誤觸，適合彈奏旋律與簡易合奏。</li>
-    <li><strong>缺點：</strong> 琴鍵數量少，不利於多八度跨越與複雜雙手演奏，有時伴奏與旋律會「搶鍵」。</li>
+    <li><strong>缺點：</strong> 琴鍵數量少，不利於多八度跨越與複雜雙手演奏，有時伴奏與旋律會「搶鍵」；且<strong>僅支援錄製成純音訊檔，無法匯出 MIDI 數據</strong>。</li>
 </ul>
-<p>📱 講解完Marimba Real後，接下來是《Perfect Piano》的部分 —— 如我剛才所說，不管你是否把手機調成靜音模式，它都能彈出聲音。與此同時它也能像《Marimba Real》一樣選擇音色，而且音色種類與可以跨的八度範圍更廣，同時還有單排模式、雙排模式、對彈模式（如下影片所示）：</p>
+
+<h3 id="sec-perfect-piano">📱 進階多音色與多模式平台｜Perfect Piano</h3>
+<p>講解完 Marimba Real 後，接下來是《Perfect Piano》的部分 —— 如我剛才所說，不管你是否把手機調成靜音模式，它都能彈出聲音。與此同時它也能像《Marimba Real》一樣選擇音色，而且音色種類與可以跨的八度範圍更廣，同時還有單排模式、雙排模式、對彈模式（如下影片所示）：</p>
+
 <div id="perfect_piano">
     <p><em><video controls><source src="perfect_piano_tutorial.mp4"></video></em></p>
 </div>
-<h2>計算機概論的期末報告參考</h2>
+
+<div id="sec-midi-comparison" class="tech-callout">
+    <strong>💡 兩款 App 在「數據輸出」上的關鍵差異（為什麼我的 MIDI 庫全用 Perfect Piano 錄製？）：</strong><br>
+    <strong>Marimba Real</strong> 僅能錄製成封閉的純音訊檔（Audio），無法取得底層的琴鍵事件數據；而 <strong>Perfect Piano</strong> 內建了完整的 <strong>MIDI 錄製與匯出功能</strong>（可直接輸出標準 <code>.mid</code> 檔案），能將每一次敲擊的音高、力度（Velocity）與時間戳記結構化保存。<br>
+    這也是為什麼我能夠將親自用雙拇指彈奏的 55 首曲目匯出，進一步透過 Python 進行分段無縫拼接，並搭建出 <a href="Modulation.html" target="_blank" style="font-weight: bold; text-decoration: underline;">網頁版即時轉調與 88 鍵聲光瀑布流工作站</a> 的核心技術基礎！
+</div>
+
+<h2 id="sec-cs-report">📚 計算機概論的期末報告參考</h2>
 <h3>期末報告檔案開啟連結（手機瀏覽；PDF檔可能不支援影片播放功能）：</h3>
 <a style="text-decoration: underline" href="D1397102周彥廷.pdf" target="_blank">D1397102周彥廷.pdf</a>
 <h3>期末報告檔案開啟連結（桌機瀏覽；PDF檔可能不支援影片播放功能）：</h3>
 <iframe loading="lazy" width="940" height="800" src="D1397102周彥廷.pdf"></iframe>
-<h3>🔔 總結：</h3>
-<p>對於習慣鋼琴鍵盤但想嘗試打擊樂器音色的朋友來說，<strong>Marimba Real</strong> 是一款不錯的入門工具。如果你對馬林巴、木琴、管鐘等聲音感興趣，不妨也來玩玩看！<br>當然，如果你想接觸更多音色且在更廣的音域下彈奏，<strong>Perfect Piano</strong>也是不錯的選擇！</p>
+
+<h3 id="sec-summary">🔔 總結：</h3>
+<p>對於習慣鋼琴鍵盤但想嘗試打擊樂器音色的朋友來說，<strong>Marimba Real</strong> 是一款不錯的入門工具。如果你對馬林巴、木琴、管鐘等聲音感興趣，不妨也來玩玩看！<br>當然，如果你想接觸更多音色、在更廣的音域下彈奏，甚至希望將自己的演奏錄製成 <strong>MIDI 檔案</strong>進行後續音訊處理與視覺化呈現，<strong>Perfect Piano</strong> 則是無可取代的選擇！</p>
+
 <div id="social-share" style="margin-top: 20px;">
     <a id="fb-share" href="#" target="_blank" style="color: #4267B2; font-weight: bold;">分享到 Facebook</a>
     <span> | </span>
@@ -283,19 +334,17 @@
     <span> | </span>
     <a id="twitter-share" href="#" target="_blank" style="color: #1DA1F2; font-weight: bold;">分享到 X</a>
 </div>
+
 <script>
-    // 自動抓取當前頁面的 URL
     var currentUrl = window.location.href;
-    // Facebook 分享
     document.getElementById("fb-share").href =
         "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(currentUrl);
-    // Line 分享
     document.getElementById("line-share").href =
         "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(currentUrl);
-    // X (Twitter) 分享
     document.getElementById("twitter-share").href =
-        "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=你的文章標題";
+        "https://twitter.com/intent/tweet?url=" + encodeURIComponent(currentUrl) + "&text=" + encodeURIComponent("我的音樂表演｜數位樂器演奏與 MIDI 互動工作站");
 </script>
+
 <div id="fb-root"></div>
 <script async defer crossorigin="anonymous"
         src="https://connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v17.0" nonce="yourNonce">
@@ -308,9 +357,8 @@
 </div>
 <div id="comments"></div>
 
-
 <script>
-        if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
             navigator.serviceWorker.register("service-worker.js")
                 .then((reg) => {
@@ -321,54 +369,15 @@
                 });
         });
     }
-    document.getElementById('comment-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-
-        const name = document.getElementById('name').value.trim();
-        const message = document.getElementById('message').value.trim();
-        const imageFile = document.getElementById('image').files[0];
-        const videoFile = document.getElementById('video').files[0];
-
-        if (!name || !message) {
-            alert('請填寫名字和留言內容');
-            return;
-        }
-
-        const commentDiv = document.createElement('div');
-        commentDiv.innerHTML = `<p><strong>${name}</strong>: ${message}</p>`;
-
-        const mediaWrapper = document.createElement('div');
-        mediaWrapper.classList.add('media-wrapper');
-
-        if (imageFile) {
-            const img = document.createElement('img');
-            img.src = URL.createObjectURL(imageFile);
-            img.alt = '上傳的圖片';
-            mediaWrapper.appendChild(img);
-        }
-
-        if (videoFile) {
-            const video = document.createElement('video');
-            video.src = URL.createObjectURL(videoFile);
-            video.controls = true;
-            mediaWrapper.appendChild(video);
-        }
-
-        // 只有當有圖片或影片時才加 mediaWrapper
-        if (mediaWrapper.children.length > 0) {
-            commentDiv.appendChild(mediaWrapper);
-        }
-
-        document.getElementById('comments').appendChild(commentDiv);
-
-        this.reset();
-    });
 </script>
+
 <ul id="messages"></ul>
 <hr>
-<footer style="text-align: center; background-color: purple; color:yellow; font-size: 50px">
-    作者：<a href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank" style="color:white;">周彥廷</a>
+
+<footer style="text-align: center; background-color: purple; color: yellow; font-size: 50px">
+    作者：<a href="https://www.facebook.com/profile.php?id=100056441813114&locale=zh_TW" target="_blank" style="color: white;">周彥廷</a>
     <br>創作日期：西元二零二五年五月二十六日<br>
+    更新日期：西元二零二六年十二月三日<br>
     <img width="540" height="720" src="my_appearance2.jpg" alt="自拍">
     <br>
 </footer>
